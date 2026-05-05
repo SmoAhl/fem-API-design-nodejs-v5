@@ -75,14 +75,15 @@ router.put(
   '/:id',
   validateParams(uuidSchema),
   validateBody(updateHabitSchema),
-  updateHabit
+  updateHabit,
 )
+router.patch('/:id', updateHabit)
 router.delete('/:id', validateParams(uuidSchema), deleteHabit)
 router.post(
   '/:habitId/log',
   validateParams(habitIdSchema),
   validateBody(logCompletionSchema),
-  logHabitCompletion
+  logHabitCompletion,
 )
 
 // Completion endpoint
@@ -90,7 +91,7 @@ router.post(
   '/:id/complete',
   validateParams(uuidSchema),
   validateBody(logCompletionSchema),
-  completeHabit
+  completeHabit,
 )
 
 // Tag-related endpoints
@@ -99,12 +100,12 @@ router.post(
   '/:id/tags',
   validateParams(uuidSchema),
   validateBody(addTagsSchema),
-  addTagsToHabit
+  addTagsToHabit,
 )
 router.delete(
   '/:id/tags/:tagId',
   validateParams(habitTagSchema),
-  removeTagFromHabit
+  removeTagFromHabit,
 )
 
 export default router

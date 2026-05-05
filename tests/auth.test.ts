@@ -1,4 +1,4 @@
-import request from 'supertest'
+import request from 'supertest' //TEST WITHOUT TURNING THE SERVER ON
 import app from '../src/server.ts'
 import env from '../env.ts'
 import { afterEach } from 'vitest'
@@ -25,7 +25,7 @@ describe('Authentication Endpoints', () => {
 
       expect(response.body).toHaveProperty(
         'message',
-        'User created successfully'
+        'User created successfully',
       )
       expect(response.body).toHaveProperty('user')
       expect(response.body).toHaveProperty('token')

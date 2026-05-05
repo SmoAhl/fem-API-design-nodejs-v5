@@ -23,7 +23,7 @@ export const createHabit = async (req: AuthenticatedRequest, res: Response) => {
         })
         .returning()
 
-      // If tags are provided, create the associations
+      // If tags are provided, create the associations, array check could be done in input zod validation
       if (tagIds && tagIds.length > 0) {
         const habitTagValues = tagIds.map((tagId: string) => ({
           habitId: newHabit.id,
@@ -47,7 +47,7 @@ export const createHabit = async (req: AuthenticatedRequest, res: Response) => {
 
 export const getUserHabits = async (
   req: AuthenticatedRequest,
-  res: Response
+  res: Response,
 ) => {
   try {
     const userId = req.user!.id
@@ -83,7 +83,7 @@ export const getUserHabits = async (
 
 export const getHabitById = async (
   req: AuthenticatedRequest,
-  res: Response
+  res: Response,
 ) => {
   try {
     const { id } = req.params
@@ -198,7 +198,7 @@ export const deleteHabit = async (req: AuthenticatedRequest, res: Response) => {
 
 export const logHabitCompletion = async (
   req: AuthenticatedRequest,
-  res: Response
+  res: Response,
 ) => {
   try {
     const { habitId } = req.params
@@ -236,7 +236,7 @@ export const logHabitCompletion = async (
 
 export const completeHabit = async (
   req: AuthenticatedRequest,
-  res: Response
+  res: Response,
 ) => {
   try {
     const { id } = req.params
@@ -282,7 +282,7 @@ export const completeHabit = async (
 
 export const getHabitsByTag = async (
   req: AuthenticatedRequest,
-  res: Response
+  res: Response,
 ) => {
   try {
     const { tagId } = req.params
@@ -324,7 +324,7 @@ export const getHabitsByTag = async (
 
 export const addTagsToHabit = async (
   req: AuthenticatedRequest,
-  res: Response
+  res: Response,
 ) => {
   try {
     const { id } = req.params
@@ -349,7 +349,7 @@ export const addTagsToHabit = async (
 
     const existingTagIds = existingTags.map((ht) => ht.tagId)
     const newTagIds = tagIds.filter(
-      (tagId: string) => !existingTagIds.includes(tagId)
+      (tagId: string) => !existingTagIds.includes(tagId),
     )
 
     if (newTagIds.length > 0) {
@@ -371,7 +371,7 @@ export const addTagsToHabit = async (
 
 export const removeTagFromHabit = async (
   req: AuthenticatedRequest,
-  res: Response
+  res: Response,
 ) => {
   try {
     const { id, tagId } = req.params

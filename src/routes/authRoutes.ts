@@ -24,7 +24,7 @@ const loginSchema = z.object({
 })
 
 // Routes
-router.post('/register', validateBody(insertUserSchema), register)
+router.post('/register', validateBody(registerSchema), register)
 router.post('/login', validateBody(loginSchema), login)
 
 export default router

@@ -54,7 +54,7 @@ export const login = async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body
 
-    // Find user
+    // Find user await db.query.users.findFirst
     const [user] = await db.select().from(users).where(eq(users.email, email))
 
     if (!user) {
@@ -75,7 +75,7 @@ export const login = async (req: Request, res: Response) => {
       username: user.username,
     })
 
-    res.json({
+    return res.json({
       message: 'Login successful',
       user: {
         id: user.id,

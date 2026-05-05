@@ -1,6 +1,7 @@
 import { db } from './connection.ts'
 import { users, habits, entries, tags, habitTags } from './schema.ts'
 import { hashPassword } from '../utils/password.ts'
+import { fileURLToPath } from 'url'
 
 async function seed() {
   console.log('🌱 Starting database seed...')
@@ -306,7 +307,7 @@ async function seed() {
       `- Total entries for demo user: ${
         userWithHabits?.habits.reduce((acc, h) => acc + h.entries.length, 0) ||
         0
-      }`
+      }`,
     )
     console.log(`- Total tags in system: ${tagsWithHabits?.length || 0}`)
     console.log('\n🔑 Login Credentials:')
@@ -321,7 +322,7 @@ async function seed() {
 }
 
 // Run seed if this file is executed directly
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (fileURLToPath(import.meta.url) === process.argv[1]) {
   seed()
     .then(() => process.exit(0))
     .catch((error) => {
